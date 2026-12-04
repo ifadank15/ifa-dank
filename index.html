@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>IFA-DANK Ghana - Independent Football Association | City Cup Seasons | Powered by Dank Empire</title>
+<meta name="description" content="IFA-DANK Ghana - Independent Football Association Ghana, Powered by Dank Empire. Football Without Borders. Register your hidden community & colts team for IFA-DANK City Cup Seasons. President: Nana Boadu Moses.">
+<meta name="keywords" content="IFA-DANK, IFA-DANK Ghana, Dank Empire, IFA City Cup Seasons, Ghana football, hidden teams Ghana, colts football Ghana">
+<meta name="author" content="IFA-DANK Ghana - Nana Boadu Moses - Dank Empire">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="IFA-DANK Ghana - Football Without Borders | City Cup Seasons | Powered by Dank Empire">
+<meta property="og:description" content="IFA-DANK Ghana - Register your hidden team for City Cup Seasons. Powered by Dank Empire.">
+<meta property="og:image" content="https://ifadank15.github.io/ifa-dank/crest.png">
+<meta property="og:url" content="https://ifadank15.github.io/ifa-dank/">
+<meta property="og:type" content="website">
+<link rel="icon" href="crest.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#fff;overflow:hidden;font-family:Arial,Helvetica,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;touch-action:none}
+.stage{position:relative;width:100vw;height:100vh;overflow:hidden;background:#fff}
+.scene1{position:absolute;inset:0;z-index:40;transition:opacity .7s ease}
+.scene1.hide{opacity:0;pointer-events:none}
+.s1-zoom{position:absolute;inset:0;transform-origin:50% 52%;transition:transform 1s cubic-bezier(0.22,1,0.36,1)}
+.s1-bg{position:absolute;inset:0;background:url('scene1-entrance.jpg') center/cover;transition:opacity .5s}
+.s1-door{position:absolute;top:24.2%;height:59.3%;width:28%;background-size:cover;transition:transform 1.1s cubic-bezier(0.22,1,0.36,1),opacity .4s;opacity:0;pointer-events:none;z-index:2}
+.s1-door.left{left:22.1%;background:url('door-left-real.jpg') center/cover}
+.s1-door.right{right:22.1%;background:url('door-right-real.jpg') center/cover}
+.scene1.close .s1-door{opacity:1}
+.scene1.open .s1-door.left{transform:translateX(-115%);opacity:1}
+.scene1.open .s1-door.right{transform:translateX(115%);opacity:1}
+.scene1.opening .s1-bg{opacity:0}
+.scene1.opening .s1-zoom{transform:scale(1.15)}
+.wallStage{position:absolute;inset:0;z-index:20;overflow:hidden;opacity:0;transition:opacity .1s;background:#fff;touch-action:none}
+.wallStage.show{opacity:1}
+.wallStage.preShow{opacity:1}
+.hallPanoWrap{position:absolute;inset:0;overflow:hidden}
+.hallPano{position:absolute;top:0;bottom:0;left:0;width:400vw;display:flex;will-change:transform}
+.pane{width:100vw;height:100%;flex:1;position:relative;overflow:hidden;background-size:cover;background-position:center}
+.pane.w1{background:url('wall-1.jpg') center/cover}
+.pane.w2{background:url('wall-2.jpg') center/cover}
+.pane.w3{background:url('wall-3.jpg') center/cover}
+.pane.w4{background:url('wall-4.jpg') center/cover}
+.crestHotspot{position:absolute;left:10%;top:18%;width:72%;height:56%;z-index:30;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.crestHotspot:active{background:rgba(212,175,55,.15)}
+.backBtn{position:absolute;top:16px;left:14px;z-index:40;background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.7);color:#fff;padding:9px 13px;border-radius:20px;font-size:13px}
+.navBtns{position:absolute;bottom:22px;left:0;right:0;display:flex;justify-content:space-between;padding:0 16px;z-index:40;pointer-events:none}
+.navBtns button{pointer-events:auto;background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(212,175,55,.6);width:50px;height:50px;border-radius:50%;font-size:20px}
+.wallZoomWrap{position:absolute;inset:0;transform-origin:50% 40%;will-change:transform;pointer-events:none}
+.webOverlay{position:absolute;inset:0;z-index:60;background:#fff;color:#000;display:none;flex-direction:column}
+.webOverlay.show{display:flex}
+.webHeader{position:sticky;top:0;background:#0a1f44;color:#fff;padding:9px 12px;display:flex;align-items:center;gap:10px;z-index:5}
+.webHeader img{width:38px;height:38px;object-fit:contain;background:#fff;border-radius:50%;border:2px solid #d4af37;padding:2px}
+.webHeader b{flex:1;font-size:14px;letter-spacing:.6px}
+.webHeader button{background:#d4af37;color:#000;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;font-size:12px}
+.webScroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff;touch-action:pan-y}
+.hero{background:#0a1f44;color:#fff;text-align:center;padding:34px 20px 28px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(212,175,55,.35),transparent 60%)}
+.hero img{width:118px;height:118px;object-fit:contain;background:#fff;border-radius:50%;border:3px solid #d4af37;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.4);padding:6px}
+.hero h1{font-size:29px;margin:14px 0 4px;letter-spacing:1px;position:relative}
+.hero h1 span{color:#d4af37}
+.hero p{font-size:13px;letter-spacing:2px;color:#d4af37;text-transform:uppercase;position:relative}
+.hero small{display:block;margin-top:10px;color:#cbd5e1;font-size:13px;line-height:1.5;position:relative;padding:0 10px}
+.dankBadge{display:inline-block;margin-top:12px;background:#d4af37;color:#000;font-size:11px;font-weight:900;letter-spacing:1.5px;padding:6px 12px;border-radius:20px;position:relative}
+.btnRow{display:flex;gap:10px;justify-content:center;margin-top:18px;position:relative}
+.btnRow a{text-decoration:none;padding:12px 18px;border-radius:25px;font-weight:bold;font-size:13px}
+.btnGold{background:#d4af37;color:#000}
+.btnWhite{background:#fff;color:#0a1f44}
+.sec{padding:22px 18px}
+.sec h2{font-size:19px;color:#0a1f44;margin-bottom:6px}
+.sec h2 i{color:#d4af37;font-style:normal}
+.sec p{font-size:14px;line-height:1.7;color:#444}
+.goldLine{width:42px;height:3px;background:#d4af37;margin:8px 0 12px;border-radius:2px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.card{border:1px solid #eee;border-radius:14px;padding:14px;background:#FFFEF5}
+.card b{font-size:13px;color:#0a1f44;display:block;margin-bottom:4px}
+.card span{font-size:12px;color:#666;line-height:1.5;display:block}
+.cityCup{background:#0a1f44;color:#fff;border-radius:16px;padding:18px;position:relative;overflow:hidden}
+.cityCup:after{content:'CITY CUP';position:absolute;right:-10px;bottom:-18px;font-size:56px;font-weight:900;color:rgba(255,255,255,.06);letter-spacing:2px}
+.cityCup h3{color:#d4af37;font-size:18px}
+.cityCup p{color:#d8e0ea;font-size:13px;line-height:1.6;margin:8px 0}
+.cityCup ul{list-style:none;font-size:13px;line-height:2}
+.cityCup ul li:before{content:'✓ ';color:#d4af37;font-weight:bold}
+.president{display:flex;gap:14px;align-items:center;background:#f8f9fb;border:1px solid #eee;border-radius:16px;padding:14px;margin-top:12px}
+.president img{width:68px;height:68px;border-radius:50%;object-fit:contain;background:#fff;border:2px solid #d4af37;padding:4px}
+.president b{color:#0a1f44;font-size:15px}
+.president span{font-size:11px;color:#b8912a;font-weight:bold;letter-spacing:1px}
+.president p{font-size:12px;color:#666;margin-top:3px;line-height:1.5}
+.stats{display:flex;gap:10px;margin-top:14px}
+.stat{flex:1;text-align:center;background:#0a1f44;color:#fff;border-radius:12px;padding:12px 6px}
+.stat b{font-size:20px;color:#d4af37;display:block}
+.stat span{font-size:11px;color:#cbd5e1}
+.formBox{background:#FFFEF5;border:1px solid #eee;border-radius:16px;padding:16px;margin-top:12px}
+.formBox label{font-size:12px;font-weight:bold;color:#0a1f44;display:block;margin:10px 0 4px}
+.formBox input,.formBox select,.formBox textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:14px;background:#fff;color:#000;font-family:Arial}
+.formBox button{width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:#0a1f44;color:#fff;font-weight:bold;font-size:14px}
+.formBox button:active{background:#d4af37;color:#000}
+.footer{background:#0a1f44;color:#cbd5e1;text-align:center;padding:22px 18px 34px;font-size:12px;line-height:1.8}
+.footer img{width:54px;height:54px;object-fit:contain;background:#fff;border-radius:50%;border:2px solid #d4af37;padding:3px;margin-bottom:8px}
+.footer b{color:#fff}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+<div class="scene1" id="scene1">
+  <div class="s1-zoom" id="s1Zoom"><div class="s1-bg"></div><div class="s1-door left"></div><div class="s1-door right"></div></div>
+</div>
+<div class="wallStage" id="wallStage">
+  <div class="hallPanoWrap" id="panoWrap">
+    <div class="hallPano" id="hallPano">
+      <div class="pane w1"><div class="wallZoomWrap" id="wallZoomWrap"></div><div class="crestHotspot" id="crestHotspot"></div></div>
+      <div class="pane w2"></div><div class="pane w3"></div><div class="pane w4"></div>
+    </div>
+  </div>
+  <button class="backBtn" id="backBtn">← Back</button>
+  <div class="navBtns"><button id="hLeft">←</button><button id="hRight">→</button></div>
+</div>
+<div class="webOverlay" id="webOverlay">
+  <div class="webHeader">
+    <img src="crest.png" alt="IFA-DANK Crest">
+    <b>IFA-DANK GHANA</b>
+    <button id="closeWeb">✕ Close</button>
+  </div>
+  <div class="webScroll" id="webScroll">
+    <div class="hero">
+      <img src="crest.png" alt="IFA-DANK Crest">
+      <h1>IFA <span>DANK</span></h1>
+      <p>Football Without Borders</p>
+      <div class="dankBadge">POWERED BY DANK EMPIRE</div>
+      <small>We find hidden talent in every city, every town, every street — and we give them a stage. Independent Football Association Ghana.</small>
+      <div class="btnRow">
+        <a href="#" class="btnGold" onclick="document.getElementById('webScroll').scrollTo({top:650,behavior:'smooth'});return false;">City Cups 🏆</a>
+        <a href="#" class="btnWhite" onclick="document.getElementById('webScroll').scrollTo({top:1350,behavior:'smooth'});return false;">Register Team</a>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Who We <i>Are</i></h2><div class="goldLine"></div>
+      <p><b>IFA-DANK — Independent Football Association — Ghana, Powered by Dank Empire.</b> We are not just a football body. We are a movement to raise the hidden teams Ghana has forgotten.</p>
+      <p style="margin-top:8px">Many great players never get seen because they are not in Accra or Kumasi. We go to them. Through City Cup Seasons, we bring scouts, coaches and opportunities to the cities.</p>
+      <div class="cards">
+        <div class="card"><b>🔍 Discover</b><span>We scout in communities, schools and colts teams.</span></div>
+        <div class="card"><b>🏆 Develop</b><span>City Cup Seasons, coaching and exposure for hidden teams.</span></div>
+        <div class="card"><b>🌍 Connect</b><span>Linking local talent to national and international doors.</span></div>
+        <div class="card"><b>🤝 Empower</b><span>Discipline, education and leadership through football.</span></div>
+      </div>
+    </div>
+    <div class="sec" style="padding-top:6px">
+      <div class="cityCup">
+        <h3>IFA-DANK CITY CUP SEASONS</h3>
+        <p>Our flagship tournament to raise hidden teams. Powered by Dank Empire.</p>
+        <ul>
+          <li>Open to community & colts teams</li>
+          <li>Hosted city by city across Ghana</li>
+          <li>Scouts & coaches at every final</li>
+          <li>Trophies, medals & player pathways</li>
+        </ul>
+        <p style="margin-top:12px;font-size:12px;color:#d4af37">NEXT STOP: YOUR CITY — Register your team below.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>16+</b><span>Cities Targeted</span></div>
+        <div class="stat"><b>100+</b><span>Hidden Teams</span></div>
+        <div class="stat"><b>1000+</b><span>Players To Raise</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Our <i>President</i></h2><div class="goldLine"></div>
+      <div class="president">
+        <img src="crest.png" alt="IFA Crest">
+        <div>
+          <b>NANA BOADU MOSES</b><br><span>PRESIDENT — IFA-DANK GHANA</span>
+          <p>“Every city has a star. Our job is to find them and give them light.”</p>
+        </div>
+      </div>
+    </div>
+    <div class="sec" style="background:#FFFEF5;border-top:1px solid #eee;border-bottom:1px solid #eee">
+      <h2>Register Your <i>Hidden Team</i></h2><div class="goldLine"></div>
+      <p>Are you a team no one sees? Fill this form for IFA-DANK City Cup Seasons. Notification goes to <b>ifadank15@gmail.com</b></p>
+      <form class="formBox" action="https://formsubmit.co/ifadank15@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="NEW CITY CUP TEAM - IFA-DANK Ghana Seasons">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://formsubmit.co/thank-you">
+        <label>Team Name</label>
+        <input name="Team Name" required placeholder="e.g. Young Stars FC">
+        <label>City / Town</label>
+        <input name="City" required placeholder="e.g. Sunyani">
+        <label>Coach Name</label>
+        <input name="Coach Name" required placeholder="Your full name">
+        <label>Coach Contact (Phone / Email)</label>
+        <input name="Contact" required placeholder="How do we reach you?">
+        <label>Number of Players</label>
+        <select name="Players"><option>11 - 18 players</option><option>19 - 25 players</option><option>26+ players</option></select>
+        <label>Tell us about your team</label>
+        <textarea name="About Team" rows="3" placeholder="Where do you play? How long have you existed?"></textarea>
+        <button type="submit">Submit Team For City Cup →</button>
+      </form>
+    </div>
+    <div class="footer">
+      <img src="crest.png" alt="crest"><br>
+      <b>IFA-DANK GHANA</b><br>
+      Independent Football Association — Ghana<br>
+      Powered by Dank Empire • Football Without Borders • City Cup Seasons • Hidden Teams<br>
+      <span style="color:#d4af37">President: Nana Boadu Moses • ifadank15@gmail.com</span><br><br>
+      ©️ 2026 IFA-DANK Ghana. All Rights Reserved.
+    </div>
+  </div>
+</div>
+</div>
+<script>
+const scene1=document.getElementById('scene1'), s1Zoom=document.getElementById('s1Zoom');
+const wallStage=document.getElementById('wallStage');
+let s1ZoomLevel=1, inWall=false, panoX=0, isOpening=false;
+function applyS1(){ s1Zoom.style.transform=`scale(${s1ZoomLevel})`; if(s1ZoomLevel>=1.35) scene1.classList.add('close'); else scene1.classList.remove('close'); }
+const crestHotspot=document.getElementById('crestHotspot'), wallZoomWrap=document.getElementById('wallZoomWrap');
+let crestZoom=1;
+function applyCrestZoom(){ if(panoX!==0) return; wallZoomWrap.style.transform=`scale(${crestZoom})`; if(crestZoom>=1.65) crestHotspot.classList.add('close'); else crestHotspot.classList.remove('close'); }
+const webOverlay=document.getElementById('webOverlay');
+function openCrestPage(){ webOverlay.classList.add('show'); document.getElementById('webScroll').scrollTop=0; if(navigator.vibrate) navigator.vibrate(50); }
+function closeCrestPage(){ webOverlay.classList.remove('show'); }
+document.getElementById('closeWeb').addEventListener('click', closeCrestPage);
+let crestDownX=0, crestDownY=0;
+crestHotspot.addEventListener('pointerdown', e=>{ e.stopPropagation(); e.stopImmediatePropagation(); crestDownX=e.clientX; crestDownY=e.clientY; }, {capture:true});
+crestHotspot.addEventListener('pointerup', e=>{ e.stopPropagation(); e.stopImmediatePropagation(); const dx=Math.abs(e.clientX-crestDownX), dy=Math.abs(e.clientY-crestDownY); if(dx<20 && dy<20) openCrestPage(); }, {capture:true});
+crestHotspot.addEventListener('click', e=>{ e.stopPropagation(); e.stopImmediatePropagation(); openCrestPage(); }, true);
+crestHotspot.addEventListener('touchstart', e=>{ e.stopPropagation(); crestDownX=e.touches[0].clientX; crestDownY=e.touches[0].clientY; }, {passive:true, capture:true});
+crestHotspot.addEventListener('touchend', e=>{ e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault(); openCrestPage(); }, {passive:false, capture:true});
+window.addEventListener('wheel',e=>{
+  if(webOverlay.classList.contains('show')) return;
+  if(inWall && panoX===0){ if(e.deltaY>0) crestZoom=Math.min(2.6,crestZoom+0.2); else crestZoom=Math.max(1,crestZoom-0.2); applyCrestZoom(); e.preventDefault(); return; }
+  if(inWall) return;
+  if(e.deltaY>0) s1ZoomLevel=Math.min(1.85,s1ZoomLevel+0.12); else s1ZoomLevel=Math.max(1,s1ZoomLevel-0.12); applyS1(); e.preventDefault();
+},{passive:false});
+let tSY=0, tSX=0, verticalLock=false;
+window.addEventListener('touchstart',e=>{ if(e.target.closest('#crestHotspot')||e.target.closest('#webOverlay')) return; tSY=e.touches[0].clientY; tSX=e.touches[0].clientX; verticalLock=false; },{passive:true});
+window.addEventListener('touchmove',e=>{
+  if(e.target.closest('#crestHotspot')||e.target.closest('#webOverlay')) return;
+  if(webOverlay.classList.contains('show')) return;
+  if(inWall && panoX===0){ const dy=tSY-e.touches[0].clientY, dx=Math.abs(e.touches[0].clientX-tSX); if(Math.abs(dy)>dx || verticalLock){ verticalLock=true; crestZoom=Math.min(2.6,Math.max(1,crestZoom+dy*0.007)); applyCrestZoom(); tSY=e.touches[0].clientY; e.preventDefault(); return; } return; }
+  if(inWall) return;
+  const y=e.touches[0].clientY, dy=tSY-y; s1ZoomLevel=Math.min(1.85,Math.max(1,s1ZoomLevel+dy*0.003)); applyS1(); tSY=y;
+},{passive:false});
+window.addEventListener('touchend',()=>{verticalLock=false},{passive:true});
+scene1.addEventListener('click',()=>{ if(inWall || isOpening) return; if(s1ZoomLevel<1.35){s1ZoomLevel=1.85;applyS1();setTimeout(openWall,350);} else openWall(); });
+function openWall(){ 
+  if(isOpening) return; isOpening=true;
+  wallStage.classList.add('preShow'); setPano(0,true); inWall=true;
+  scene1.classList.add('open'); scene1.classList.add('opening');
+  setTimeout(()=>{ scene1.style.opacity='0'; }, 700);
+  setTimeout(()=>{ scene1.classList.add('hide'); wallStage.classList.add('show'); wallStage.classList.remove('preShow'); scene1.style.opacity=''; scene1.classList.remove('open','close','opening'); s1ZoomLevel=1; s1Zoom.style.transform=`scale(1)`; isOpening=false; }, 1250);
+}
+const hallPano=document.getElementById('hallPano'), panoWrap=document.getElementById('panoWrap');
+function setPano(idx,instant=false){ panoX=Math.max(0,Math.min(3,idx)); const paneW=panoWrap.clientWidth; hallPano.style.transition=instant?'none':'transform .45s cubic-bezier(0.22,1,0.36,1)'; hallPano.style.transform=`translateX(${-panoX*paneW}px)`; if(panoX!==0){crestZoom=1; wallZoomWrap.style.transform='scale(1)';} else applyCrestZoom(); }
+let dragging=false,startX=0;
+panoWrap.addEventListener('pointerdown',e=>{ if(e.target.closest('#crestHotspot')) return; dragging=true;startX=e.clientX;try{panoWrap.setPointerCapture(e.pointerId)}catch(_){} });
+panoWrap.addEventListener('pointermove',e=>{ if(!dragging||verticalLock) return; const dx=e.clientX-startX; hallPano.style.transition='none'; hallPano.style.transform=`translateX(${-panoX*panoWrap.clientWidth+dx}px)`; });
+panoWrap.addEventListener('pointerup',e=>{ if(!dragging) return; dragging=false; const dx=e.clientX-startX; if(Math.abs(dx)>60 && !verticalLock){ if(dx>60) setPano(panoX-1); else if(dx<-60) setPano(panoX+1); else setPano(panoX); } else setPano(panoX); });
+panoWrap.addEventListener('pointercancel',()=>{dragging=false; setPano(panoX);});
+document.getElementById('hLeft').addEventListener('click',()=>setPano(panoX-1));
+document.getElementById('hRight').addEventListener('click',()=>setPano(panoX+1));
+document.getElementById('backBtn').addEventListener('click',()=>{ wallStage.classList.remove('show','preShow'); inWall=false; isOpening=false; scene1.classList.remove('hide','open','close','opening'); scene1.style.opacity='1'; s1ZoomLevel=1; s1Zoom.style.transform=`scale(1)`; applyS1(); });
+window.addEventListener('resize',()=>{ if(inWall) setPano(panoX,true); });
+applyS1(); setPano(0,true);
+</script>
+</body>
+</html>
