@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ifadank15.github.io/ifa-dank/sitemap.xml
