@@ -6,6 +6,7 @@ Football Without Borders.
 
 We find hidden talent in every city, every town, every street in Ghana — and give them a stage through City Cup Seasons.
 Founded by Steve Dankan (Stephen Nana Kankam Asiedu). The Great and Visionary leader 
+Email: stevedankan15@gmail.com
 
 President: Nana Boadu Moses
 Email: ifadank15@gmail.com
